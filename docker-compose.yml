@@ -1,4 +1,20 @@
 services:
+  couchdb:
+    image: couchdb:3.5
+    container_name: couchdb
+    restart: unless-stopped
+    user: "5984:5984"
+    environment:
+      COUCHDB_USER: ${COUCHDB_USER:?Set COUCHDB_USER in .env (see .env.example)}
+      COUCHDB_PASSWORD: ${COUCHDB_PASSWORD:?Set COUCHDB_PASSWORD in .env (see .env.example)}
+    ports:
+      - "127.0.0.1:5984:5984"
+    volumes:
+      - ./couchdb/data:/opt/couchdb/data
+      - ./couchdb/local.ini:/opt/couchdb/etc/local.d/10-livesync.ini:ro
+    dns:
+      - 172.30.0.53
+
   caddy:
     build: ./caddy
     image: homelab-caddy

@@ -43,6 +43,11 @@ lab.sieg.dev, *.lab.sieg.dev {
 		reverse_proxy homepage:3000
 	}
 
+	@obsidian host obsidian.lab.sieg.dev
+	handle @obsidian {
+		reverse_proxy couchdb:5984
+	}
+
 	handle {
 		error 404
 	}
