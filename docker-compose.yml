@@ -1,4 +1,17 @@
 services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: unless-stopped
+    environment:
+      DOMAIN: https://vault.lab.sieg.dev
+      SIGNUPS_ALLOWED: "false"
+      ADMIN_TOKEN: ${VAULTWARDEN_ADMIN_TOKEN:?Set VAULTWARDEN_ADMIN_TOKEN in .env (see .env.example)}
+    volumes:
+      - ./vaultwarden/data:/data
+    dns:
+      - 172.30.0.53
+
   couchdb:
     image: couchdb:3.5
     container_name: couchdb

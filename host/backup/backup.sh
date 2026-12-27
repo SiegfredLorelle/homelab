@@ -21,7 +21,7 @@ export B2_ACCOUNT_ID B2_ACCOUNT_KEY
 # Alert URLs (optional: HC_URL, NTFY_URL)
 source /etc/restic/backup.env 2>/dev/null || true
 
-STOP_SERVICES=(pihole uptime-kuma)
+STOP_SERVICES=(pihole uptime-kuma vaultwarden couchdb)
 CRON_DUMP=/var/backups/crontabs
 BACKUP_PATHS=(/srv/apps /etc/cloudflared /home/asdasd/.cloudflared /etc/smart-healthcheck.env "$CRON_DUMP")
 

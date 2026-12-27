@@ -48,6 +48,11 @@ lab.sieg.dev, *.lab.sieg.dev {
 		reverse_proxy couchdb:5984
 	}
 
+	@vault host vault.lab.sieg.dev
+	handle @vault {
+		reverse_proxy vaultwarden:80
+	}
+
 	handle {
 		error 404
 	}
