@@ -73,6 +73,8 @@ All monitors: heartbeat interval **60 s**, retries **2**, retry interval **60 s*
 | Unbound (encrypted DNS) | DNS | `github.com` via resolver `172.30.0.53`, port 53 | Pi-hole's upstream; forwards to Quad9 over DNS-over-TLS. Fixed IP on the compose network. Domain expiry off |
 | Mail MX (sieg.dev) | DNS | `sieg.dev` MX via resolver `1.1.1.1`, every 300 s | Alerts if the mail delivery (MX) records disappear or stop resolving (checks public DNS, not Pi-hole). Domain expiry off |
 | Mail DKIM (Resend) | DNS | `resend._domainkey.sieg.dev` TXT via `1.1.1.1`, every 300 s | Alerts if Resend's signing record disappears. Domain expiry off |
+| Vaultwarden | HTTP(s) | `http://vaultwarden:80/alive` | Service health only (not the public route); the `*.lab.sieg.dev` cert is covered by **Lab HTTPS**. Domain expiry off |
+| CouchDB (Obsidian sync) | HTTP(s) | `http://couchdb:5984/` | Obsidian LiveSync backend. Accepted status `200-299,401` — `require_valid_user=true` returns 401, which still proves CouchDB is answering. Domain expiry off |
 
 **Status page `lab`** (slug `lab`) lists every monitor. Homepage's Uptime Kuma widget reads it, so add new monitors to it too.
 

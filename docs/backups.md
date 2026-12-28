@@ -3,7 +3,7 @@
 Nightly, encrypted, off-site backups of the homelab using [restic](https://restic.net/).
 
 ## What's backed up
-- `/srv/apps` — the whole repo: compose file, `.env`, and all app data dirs (`pihole/data`, `uptime-kuma/data`, `caddy/data`, …)
+- `/srv/apps` — the whole repo: compose file, `.env`, and all app data dirs (`pihole/data`, `uptime-kuma/data`, `caddy/data`, `vaultwarden/data`, `couchdb/data`, …)
 - `/etc/cloudflared` — cloudflared service config
 - `/home/asdasd/.cloudflared` — Cloudflare tunnel credentials (`<tunnel>.json`, `cert.pem`)
 - `/etc/smart-healthcheck.env` — smartd alert config
@@ -19,7 +19,7 @@ Two independent restic repos, same encryption password:
 | Local | `/mnt/backup/restic` (WD_BLACK D10, HGST 8 TB) | fast, on-site |
 | Off-site | `b2:sieg-nuc-backup-rjA6TIGXGcEozbLyv6PRaxDw:restic` (Backblaze B2, EU Central) | disaster recovery |
 
-Each night: stop Pi-hole + Uptime Kuma → back up to local → restart them → `restic copy` local → B2 → prune both.
+Each night: stop Pi-hole, Uptime Kuma, Vaultwarden and CouchDB → back up to local → restart them → `restic copy` local → B2 → prune both. The two databases (Vaultwarden, CouchDB) are stopped during the snapshot so their files are captured consistently, not mid-write.
 
 ## Secrets (Bitwarden, NOT git)
 

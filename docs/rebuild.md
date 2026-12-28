@@ -196,6 +196,10 @@ If the Cloudflare token was lost, create a new one (**manual**): Cloudflare → 
 1. **(manual)** Pi-hole → **Settings → Web interface / API** (Expert mode) → **Configure app password**. Save it in the password manager and in `.env`, then `docker compose up -d`.
 2. **(manual)** Uptime Kuma → **Status Pages**: create `Lab` with slug `lab` containing all monitors — Homepage's Uptime Kuma widget reads it.
 
+**Vaultwarden (`vault.lab.sieg.dev`)**: restore `vaultwarden/data/` from backup (it holds the SQLite vault and the `rsa_key.pem` signing key). Fresh install, no backup: `.env` needs `VAULTWARDEN_ADMIN_TOKEN` (from the password manager); start with `SIGNUPS_ALLOWED: "true"` in `docker-compose.yml`, register your account at `https://vault.lab.sieg.dev`, set the KDF to Argon2id and turn on 2FA, then flip `SIGNUPS_ALLOWED` back to `"false"` and `./deploy.sh`.
+
+**CouchDB (Obsidian LiveSync, `obsidian.lab.sieg.dev`)**: restore `couchdb/data/` from backup. `.env` needs `COUCHDB_USER` + `COUCHDB_PASSWORD` (from the password manager); `couchdb/local.ini` is in git. Fresh install: re-pair each device in Obsidian with the Self-hosted LiveSync Setup URI (also in the password manager).
+
 ## 9. Heartbeats
 
 Copy `host/crontab.example` into `crontab -e`, replacing `<your-id>` with the `nuc` check's ping URL from healthchecks.io.
@@ -215,7 +219,7 @@ Disk health (`nuc-disk` check):
 
 - [ ] `sudo ufw status` shows `active` with the expected rules
 - [ ] `systemctl is-active cloudflared` shows `active`
-- [ ] `docker ps` lists `caddy`, `uptime-kuma`, `pihole`, `homepage` and `unbound`; web ports on `127.0.0.1`, Pi-hole DNS on `100.115.71.107:53`
+- [ ] `docker ps` lists `caddy`, `uptime-kuma`, `pihole`, `homepage`, `unbound`, `vaultwarden` and `couchdb`; web ports on `127.0.0.1`, Pi-hole DNS on `100.115.71.107:53`
 - [ ] https://sieg.dev loads on a phone over cellular data
 - [ ] `ssh nuc` and `ssh nuc-ts` connect with keys from both laptops, and `ssh nuc-ts` from the phone (Termux), no password prompt
 - [ ] Uptime Kuma loads over Tailscale, and all monitors are green
@@ -224,5 +228,6 @@ Disk health (`nuc-disk` check):
 - [ ] Phone on mobile data with the NUC as exit node: `ifconfig.me` shows the home IP
 - [ ] On a tailnet device: `https://status.lab.sieg.dev` and `https://dns.lab.sieg.dev` load with a valid certificate; `https://typo.lab.sieg.dev` shows the 404 page; stopping an app (e.g. `docker stop uptime-kuma`) shows the "App not responding" page, then `docker start` it again
 - [ ] `https://lab.sieg.dev` shows the dashboard, and both widgets show numbers
+- [ ] `https://vault.lab.sieg.dev` loads the Vaultwarden web vault; `https://obsidian.lab.sieg.dev` returns CouchDB's JSON welcome
 - [ ] Encrypted DNS: `resolvectl status` shows Global `+DNSOverTLS` with Quad9, and no DNS servers on `wlp58s0`; `sudo timeout 60 tcpdump -ni wlp58s0 'port 53 and not host 100.115.71.107 and not host 1.1.1.1'` captures nothing while a laptop and the NUC look up new names; the same with `'port 853'` shows traffic to Quad9
 - [ ] `sudo reboot` — everything above comes back on its own
