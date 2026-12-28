@@ -18,6 +18,12 @@
           version: 6
           key: "{{HOMEPAGE_VAR_PIHOLE_KEY}}"
 
+    - Vaultwarden:
+        icon: vaultwarden.png
+        href: https://vault.lab.sieg.dev
+        description: Self-hosted password manager
+        siteMonitor: http://vaultwarden:80/alive
+
 - Public:
     - sieg.dev:
         icon: mdi-web
